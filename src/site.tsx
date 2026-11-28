@@ -130,7 +130,8 @@ export default function App() {
   return <>
     {!entered && <section className={`envelope-gate ${opened ? 'is-opening' : ''}`} aria-label="Open your Christmas invitation">
       <div className="gate-glow"/>
-      <div className="gate-copy"><span className="gate-kicker">A LITTLE CHRISTMAS POST</span><h1>You’re<br/><em>invited.</em></h1><p>A little something lovely is waiting inside.</p></div>
+      <span className="gate-corner gate-corner-tl" aria-hidden="true"/><span className="gate-corner gate-corner-tr" aria-hidden="true"/><span className="gate-corner gate-corner-bl" aria-hidden="true"/><span className="gate-corner gate-corner-br" aria-hidden="true"/>
+      <div className="gate-copy"><span className="gate-kicker">A LITTLE CHRISTMAS POST</span><h1>You’re <em>invited.</em></h1><p>A little something lovely is waiting inside.</p></div>
       <button className="envelope-trigger" onClick={openInvitation} disabled={opened} aria-label={opened ? 'Opening your Christmas invitation' : 'Open your Christmas invitation'}>
         <div className={`envelope ${opened ? 'envelope-open' : ''}`}><div className="envelope-letter"><span className="letter-mini">WITH LOVE FROM</span><span className="letter-name">{invitation.host}</span></div><div className="envelope-back"/><div className="envelope-pocket"/><div className="envelope-flap"><div className="flap-inner"/></div><div className="wax-seal" aria-hidden="true">W</div><span className="envelope-address">{invitation.host}</span></div>
       </button><p className="envelope-hint">{opened ? 'Your invitation is opening…' : 'Tap the envelope to open'}</p>
