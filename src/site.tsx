@@ -125,6 +125,8 @@ export default function App() {
     ? invitation.mapsDestination
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(invitation.address)}`
   const days = daysUntilEvent()
+  const [eventYear, eventMonth, eventDay] = invitation.eventDate.split('-')
+  const compactDate = `${eventDay} · ${eventMonth} · ${eventYear}`
   const countdown = days < 0 ? 'The celebration has passed' : days === 0 ? 'Today is the day' : `${days} days to go`
 
   return <>
@@ -142,10 +144,10 @@ export default function App() {
       <div className="scroll-progress" aria-hidden="true"/>
       <audio ref={musicRef} src="/audio/soft-christmas.wav" loop preload="none" aria-label="Soft instrumental Christmas music"/>
       <button className="music-toggle" type="button" onClick={toggleMusic} aria-pressed={musicPlaying} aria-label={musicPlaying ? 'Turn background music off' : 'Turn background music on'}>{musicPlaying ? 'Music on' : 'Music off'}</button>
-      <header className="page-nav"><a className="nav-monogram" href="#top" aria-label="Back to the invitation">W</a><span className="nav-season">A CHRISTMAS GATHERING · 2026</span><a className="nav-rsvp" href="#rsvp">RSVP</a></header>
+      <header className="page-nav"><a className="nav-monogram" href="#top" aria-label="Back to the invitation">W</a><span className="nav-season">A CHRISTMAS GATHERING · {eventYear}</span><a className="nav-rsvp" href="#rsvp">RSVP</a></header>
       <main id="top">
         <section className="invitation-hero" data-reveal>
-          <div className="hero-festive-backdrop" aria-hidden="true"/>
+          <div className="hero-festive-backdrop" style={{ backgroundImage: `url("${invitation.heroImage}")` }} aria-hidden="true"/>
           <div className="invitation-paper"><div className="paper-border">
             <p className="paper-overline">WITH THE WARMEST WELCOME</p><p className="paper-invite">You’re invited to</p><h2>Christmas</h2><p className="paper-event">{invitation.eventTitle}</p><span className="paper-rule" aria-hidden="true"/><p className="paper-host">Hosted with love by<br/><strong>{invitation.host}</strong></p><p className="paper-message">{invitation.invitationMessage}</p><a className="paper-rsvp" href="#rsvp">WE HOPE YOU’LL JOIN US</a>
           </div></div>
@@ -159,7 +161,7 @@ export default function App() {
           {invitation.dressCode && <article className="detail-item"><p className="detail-label">DRESS CODE</p><h3>{invitation.dressCode}</h3><span className="detail-foot">The festive sort</span></article>}
         </div><div className="details-bottom"><span>WE CAN’T WAIT TO SEE YOU</span><span>WITH LOVE, {invitation.host.toUpperCase()}</span></div></section>
 
-        <section className="host-message" data-reveal><p className="eyebrow">A LITTLE NOTE FROM YOUR HOST</p><h2>Christmas is for<br/><em>being together.</em></h2><p className="host-copy">{invitation.hostMessage}</p><span className="host-signature">With love, {invitation.host}</span><img className="host-portrait" src="https://images.unsplash.com/photo-1724124620385-4a3dfa322c8f?auto=format&fit=crop&w=900&q=82" alt="The hosts together at Christmas" loading="lazy" decoding="async"/></section>
+        <section className="host-message" data-reveal><p className="eyebrow">A LITTLE NOTE FROM YOUR HOST</p><h2>Christmas is for<br/><em>being together.</em></h2><p className="host-copy">{invitation.hostMessage}</p><span className="host-signature">With love, {invitation.host}</span><img className="host-portrait" src={invitation.hostPhoto} alt={invitation.hostPhotoAlt} loading="lazy" decoding="async"/></section>
 
         <section className="rsvp-section" id="rsvp" data-reveal><div className="rsvp-intro"><p className="eyebrow">KINDLY REPLY</p><h2>Will you be<br/><em>joining us?</em></h2><p>Please let us know if you can make it. We’d love to celebrate with you.</p><span className="rsvp-note">A little note helps us set the table.</span></div><form className="rsvp-form" onSubmit={sendRsvp}>
           <label className="field"><span>Your name</span><input name="guestName" type="text" autoComplete="name" placeholder="How shall we put your place card?" required/></label>
@@ -174,7 +176,7 @@ export default function App() {
 
         <section className="closing" data-reveal><span className="closing-kicker">UNTIL THEN, DEAR FRIENDS</span><h2>Looking forward to<br/><em>celebrating with you.</em></h2><p>{invitation.closingMessage}</p><span className="closing-heart">With love, {invitation.host}</span></section>
       </main>
-      <footer className="page-footer"><span>A CHRISTMAS INVITATION, MADE WITH LOVE</span><a href="#top">Back to the top</a><span>25 · 12 · 2026</span></footer>
+      <footer className="page-footer"><span>A CHRISTMAS INVITATION, MADE WITH LOVE</span><a href="#top">Back to the top</a><span>{compactDate}</span></footer>
     </div>
   </>
 }

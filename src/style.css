@@ -295,3 +295,39 @@ body{background-color:#f5f0e6;background-image:url("data:image/svg+xml,%3Csvg vi
 @media(max-height:620px){
   .gate-copy h1{font-size:clamp(38px,7vh,58px)}
 }
+
+/* Pin only the hero photograph; the invitation paper scrolls over it. */
+.invitation-hero{
+  display:block;
+  min-height:0;
+  padding:0 20px 72px;
+  overflow:clip;
+}
+.hero-festive-backdrop{
+  position:sticky;
+  inset:auto;
+  top:0;
+  z-index:0;
+  width:100%;
+  height:clamp(390px,48vh,520px);
+  margin-bottom:clamp(-190px,-16vh,-130px);
+  background-color:#10291f;
+  background-position:center 48%;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.invitation-paper{
+  position:relative;
+  margin:0 auto;
+}
+.hero-caption{position:relative;z-index:2}
+.hero-side-note{z-index:2}
+@media(max-width:560px){
+  .invitation-hero{padding:0 12px 55px}
+  .hero-festive-backdrop{height:clamp(320px,53svh,405px);margin-bottom:clamp(-140px,-15svh,-90px);background-position:center 46%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-festive-backdrop{position:absolute;top:0;margin:0}
+  .invitation-paper{margin-top:clamp(300px,38vh,430px)}
+  @media(max-width:560px){.invitation-paper{margin-top:310px}}
+}

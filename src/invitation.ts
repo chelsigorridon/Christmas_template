@@ -1,19 +1,28 @@
-export const invitation = {
-  host: 'The Williams Family',
-  eventTitle: 'Christmas Lunch',
-  date: 'Friday, 25 December 2026',
-  eventDate: '2026-12-25',
-  time: '12:30 in the afternoon',
-  calendarStart: '2026-12-25T12:30:00+02:00',
-  calendarDurationMinutes: 120,
-  whatsappNumber: '27832957278',
-  venue: 'The Williams Family Home',
-  address: '18 Oak Lane, Constantia, Cape Town',
-  mapsDestination: '',
-  dressCode: 'Festive, comfortable & joyful',
-  invitationMessage:
-    "There's no better time to gather around the table, share a meal and make memories with the people we love. We would love for you to join us this Christmas.",
-  hostMessage:
-    "Christmas is about slowing down, spending time together and celebrating the people who make life special. We can't wait to celebrate with you.",
-  closingMessage: 'Wishing you a season filled with warmth, laughter and lovely memories.',
+export type InvitationData = {
+  host: string
+  eventTitle: string
+  date: string
+  eventDate: string
+  time: string
+  calendarStart: string
+  calendarDurationMinutes: number
+  whatsappNumber: string
+  venue: string
+  address: string
+  mapsDestination: string
+  dressCode: string
+  invitationMessage: string
+  hostMessage: string
+  closingMessage: string
+  heroImage: string
+  hostPhoto: string
+  hostPhotoAlt: string
 }
+
+const invitationData = document.getElementById('invitation-data')
+
+if (!invitationData?.textContent) {
+  throw new Error('Invitation details are missing from index.html.')
+}
+
+export const invitation = JSON.parse(invitationData.textContent) as InvitationData
