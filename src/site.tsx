@@ -151,7 +151,7 @@ export default function App() {
           <div className="invitation-paper"><div className="paper-border">
             <p className="paper-overline">WITH THE WARMEST WELCOME</p><p className="paper-invite">You’re invited to</p><h2>Christmas</h2><p className="paper-event">{invitation.eventTitle}</p><span className="paper-rule" aria-hidden="true"/><p className="paper-host">Hosted with love by<br/><strong>{invitation.host}</strong></p><p className="paper-message">{invitation.invitationMessage}</p><a className="paper-rsvp" href="#rsvp">WE HOPE YOU’LL JOIN US</a>
           </div></div>
-          <span className="hero-caption">A day for good food, familiar faces & being together.</span><span className="hero-side-note">A NOTE FROM OUR HOME TO YOURS</span>
+          <span className="hero-side-note">A NOTE FROM OUR HOME TO YOURS</span>
         </section>
 
         <section className="details-section" id="details" data-reveal><div className="section-label"><span>01</span><i/></div><div className="details-heading"><p className="eyebrow">PLEASE SAVE THE DATE</p><h2>The lovely<br/><em>little details.</em></h2><p className="details-intro">We’ve saved you a place at the table.</p><p className="countdown-line">{countdown}</p></div><div className="detail-grid">
