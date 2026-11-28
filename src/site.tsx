@@ -165,7 +165,7 @@ export default function App() {
       <header className="page-nav"><a className="nav-monogram" href="#top" aria-label="Back to the invitation">W</a><span className="nav-season">A CHRISTMAS GATHERING · 2026</span><a className="nav-rsvp" href="#rsvp">RSVP <span>↓</span></a></header>
       <main id="top">
         <section className="invitation-hero" data-reveal>
-          <div className="hero-festive-backdrop" aria-hidden="true"><Ornaments className="hero-ornaments"/><span className="hero-light hero-light-one"/><span className="hero-light hero-light-two"/><span className="hero-light hero-light-three"/><span className="hero-light hero-light-four"/></div>
+          <div className="hero-festive-backdrop" aria-hidden="true"/>
           <div className="invitation-paper"><div className="paper-border"><span className="paper-corner corner-tl">✧</span><span className="paper-corner corner-tr">✧</span><span className="paper-corner corner-bl">✧</span><span className="paper-corner corner-br">✧</span>
             <p className="paper-overline">WITH THE WARMEST WELCOME</p><p className="paper-invite">You’re invited to</p><h2>Christmas</h2><p className="paper-event">{invitation.eventTitle}</p><span className="paper-rule"><i>✦</i></span><p className="paper-host">Hosted with love by<br/><strong>{invitation.host}</strong></p><p className="paper-message">{invitation.invitationMessage}</p><a className="paper-rsvp" href="#rsvp">WE HOPE YOU’LL JOIN US <span>↓</span></a>
           </div></div>

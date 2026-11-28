@@ -124,12 +124,8 @@ body{background-color:#f5f0e6;background-image:url("data:image/svg+xml,%3Csvg vi
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.14' filter='url(%23grain)'/%3E%3C/svg%3E");
   background-size:180px 180px;
 }
-.hero-festive-backdrop{position:absolute;z-index:0;inset:0 0 auto;height:clamp(390px,48vh,520px);overflow:hidden;background:#10291f;background-image:linear-gradient(180deg,#0c2118a8 0%,#10291f55 45%,#10291f 100%),linear-gradient(90deg,#0c211f66,#183a2d08 48%,#0c211f35),url('/holly-leaves.jpg');background-size:cover;background-position:center 37%;box-shadow:inset 0 -26px 35px #12271e66}
-.hero-festive-backdrop:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,transparent 18%,#081b1455 100%);pointer-events:none}
-.hero-ornaments{position:absolute;z-index:1;right:max(7%,calc((100% - 1200px)/2));top:18px;width:clamp(125px,17vw,240px);height:clamp(190px,28vw,340px);opacity:.94;filter:drop-shadow(0 8px 12px #0007)}
-.hero-light{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#ffe6a4;box-shadow:0 0 8px 3px #f6d38c88,0 0 22px 8px #f3c87345;animation:light-glow 3.8s ease-in-out infinite alternate}
-.hero-light-one{left:13%;top:30%;animation-delay:-1.4s}.hero-light-two{left:35%;top:14%;animation-delay:-.5s}.hero-light-three{right:34%;top:28%;animation-delay:-2.5s}.hero-light-four{right:15%;top:49%;animation-delay:-1.9s}
-@keyframes light-glow{from{opacity:.45;transform:scale(.75)}to{opacity:1;transform:scale(1.2)}}
+.hero-festive-backdrop{position:absolute;z-index:0;inset:0 0 auto;height:clamp(390px,48vh,520px);overflow:hidden;background:#10291f url('/hero-evergreen.jpg') center 48%/cover no-repeat;box-shadow:inset 0 -35px 45px #12271e66}
+.hero-festive-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#081b1420 0%,#10291f08 55%,#10291f70 100%),linear-gradient(90deg,#081b1420,#081b1400 45%,#081b1430);pointer-events:none}
 .invitation-paper{width:min(650px,92vw);min-height:590px;margin:0;transform:rotate(-.5deg);background:#f2ead8;box-shadow:0 22px 55px #251b1238;z-index:3}
 .paper-border{min-height:558px;padding:46px clamp(25px,6vw,64px) 39px}
 .paper-message{font-size:14px;max-width:440px}
@@ -156,7 +152,7 @@ body{background-color:#f5f0e6;background-image:url("data:image/svg+xml,%3Csvg vi
 @media(max-width:560px){
   .invitation-hero{padding:310px 12px 55px;min-height:0}
   .hero-festive-backdrop{height:405px;background-position:48% 35%}
-  .hero-ornaments{right:4%;top:10px;width:130px;height:205px}
+  .hero-festive-backdrop{background-position:center 46%}
   .invitation-paper{width:94vw;min-height:545px;padding:10px;transform:none}
   .paper-border{min-height:523px;padding:38px 22px 30px}
   .paper-border h2{font-size:clamp(49px,12vw,65px)}
@@ -173,4 +169,3 @@ body{background-color:#f5f0e6;background-image:url("data:image/svg+xml,%3Csvg vi
   .closing{min-height:430px;padding:115px 7% 70px}
   .closing-botanical{top:20px;left:0;width:150px}
 }
-@media(prefers-reduced-motion:reduce){.hero-light{animation:none;opacity:.75}}
